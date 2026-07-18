@@ -2,19 +2,42 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:EnigmaGen"
-             StartupUri="MainWindow.xaml">
+             xmlns:converters="clr-namespace:EnigmaGen.Converters"
+             Startup="Application_Startup">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- Material Design -->
+                <!-- Material Design - только основная тема -->
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
-                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.DeepPurple.xaml" />
+
+                <!-- Цветовая схема вручную -->
+                <ResourceDictionary>
+                    <!-- Primary Color - Deep Purple -->
+                    <Color x:Key="PrimaryColor">#673AB7</Color>
+                    <Color x:Key="PrimaryLightColor">#D1C4E9</Color>
+                    <Color x:Key="PrimaryDarkColor">#512DA8</Color>
+
+                    <!-- Secondary Color - Lime (Accent) -->
+                    <Color x:Key="SecondaryColor">#C0CA33</Color>
+                    <Color x:Key="SecondaryLightColor">#F0F4C3</Color>
+                    <Color x:Key="SecondaryDarkColor">#AFB42B</Color>
+
+                    <!-- Основные кисти -->
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+                    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}"/>
+
+                    <!-- Переопределение цветов Material Design -->
+                    <SolidColorBrush x:Key="MaterialDesignPaper" Color="#FAFAFA"/>
+                    <SolidColorBrush x:Key="MaterialDesignCardBackground" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MaterialDesignBackground" Color="#F5F5F5"/>
+                </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
 
-            <Color x:Key="SecondaryColor">#C0CA33</Color>
-            <!-- Lime -->
-            <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}" />
+            <!-- Конвертеры -->
+            <converters:BoolToEyeIconConverter x:Key="BoolToEyeIconConverter"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <!--<converters:BoolToInverseVisibilityConverter x:Key="BoolToInverseVisibilityConverter"/>-->
         </ResourceDictionary>
     </Application.Resources>
 </Application>

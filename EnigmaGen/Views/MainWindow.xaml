@@ -1,0 +1,109 @@
+﻿<Window x:Class="EnigmaGen.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="EnigmaGen - Генератор паролей" 
+        Height="500" Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
+
+    <Grid Background="{DynamicResource MaterialDesignPaper}">
+        <StackPanel VerticalAlignment="Center" Margin="40">
+
+            <!-- Заголовок -->
+            <TextBlock Text="🔐 EnigmaGen" 
+                       FontSize="32" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,30"/>
+
+            <!-- Блок пароля -->
+            <Border Background="{DynamicResource MaterialDesignCardBackground}"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox Text="{Binding CurrentPassword}" 
+                             FontSize="18" 
+                             FontFamily="Consolas"
+                             BorderThickness="0"
+                             IsReadOnly="True"
+                             Background="Transparent"
+                             VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Command="{Binding ToggleVisibilityCommand}" 
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="Показать/скрыть"
+                                Margin="5,0">
+                            <materialDesign:PackIcon 
+                                Kind="{Binding IsPasswordVisible, Converter={StaticResource BoolToEyeIconConverter}}"/>
+                        </Button>
+                        <Button Command="{Binding CopyCommand}" 
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="Копировать"
+                                Margin="5,0">
+                            <materialDesign:PackIcon Kind="ContentCopy"/>
+                        </Button>
+                        <Button Command="{Binding GenerateCommand}" 
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="Сгенерировать новый"
+                                Margin="5,0">
+                            <materialDesign:PackIcon Kind="Refresh"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Индикатор сложности -->
+            <StackPanel Margin="0,0,0,20">
+                <ProgressBar Value="{Binding StrengthPercentage, Mode=OneWay}"
+                             Height="8"
+                             Foreground="{Binding StrengthColor, Mode=OneWay}"
+                             Minimum="0"
+                             Maximum="100"/>
+                <TextBlock Text="{Binding StrengthText, Mode=OneWay}" 
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0"
+                           FontSize="14"
+                           FontWeight="SemiBold"/>
+            </StackPanel>
+
+            <!-- Слайдер длины -->
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock Text="Длина пароля" Margin="0,0,0,5" FontWeight="SemiBold"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Slider Minimum="4" 
+                            Maximum="64" 
+                            Value="{Binding PasswordLength, Mode=TwoWay}"
+                            TickFrequency="1"
+                            IsSnapToTickEnabled="True"
+                            VerticalAlignment="Center"
+                            Margin="0,0,15,0"/>
+
+                    <TextBox Grid.Column="1" 
+                             Text="{Binding PasswordLength, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             TextAlignment="Center"
+                             Width="60"
+                             Height="30"
+                             VerticalAlignment="Center"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                </Grid>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</Window>
